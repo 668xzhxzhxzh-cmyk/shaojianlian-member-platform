@@ -1307,3 +1307,34 @@ button.table-row:hover { background: #faf9f4; }
 .temporary-password-box { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px dashed var(--line, #d8dcc8); border-radius: 12px; background: var(--surface, #fbfaf3); margin: 4px 0 16px; }
 .temporary-password-box code { flex: 1; font-size: 18px; font-weight: 700; letter-spacing: 1px; word-break: break-all; color: var(--text, #1f221b); }
 .modal-hint { font-size: 12px; color: var(--muted); }
+
+/* 全局可访问性与新一代工作台状态层 */
+.skip-link { position: fixed; left: 16px; top: 10px; z-index: 120; transform: translateY(-160%); padding: 10px 14px; border-radius: 999px; background: var(--green); color: #fff; box-shadow: 0 8px 24px rgba(32, 42, 26, .24); font-weight: 700; transition: transform .2s ease; }
+.skip-link:focus { transform: translateY(0); }
+.topbar-status { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #9ea59a; box-shadow: 0 0 0 3px rgba(158, 165, 154, .14); }
+.status-dot.online { background: #4f8a51; box-shadow: 0 0 0 3px rgba(79, 138, 81, .14); }
+.status-dot.syncing { background: var(--amber); box-shadow: 0 0 0 3px rgba(201, 151, 53, .15); animation: portal-pulse 1.2s ease-in-out infinite; }
+.portal-status-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -7px 0 18px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .64); color: var(--muted); font-size: 11px; }
+.portal-status-strip > span { display: inline-flex; align-items: center; gap: 7px; }
+.portal-status-strip > span:first-child { color: var(--ink); font-weight: 700; }
+.member-quick-actions-card { background: linear-gradient(135deg, #fffefa 0%, #f4f7ee 100%); }
+.member-quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.member-quick-actions > button { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px; border: 1px solid rgba(63, 77, 49, .12); border-radius: 13px; background: rgba(255, 255, 255, .82); color: var(--ink); text-align: left; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.member-quick-actions > button:hover { transform: translateY(-2px); border-color: rgba(63, 77, 49, .28); box-shadow: 0 10px 22px rgba(63, 77, 49, .1); }
+.member-quick-actions > button > span:nth-child(2) { display: grid; min-width: 0; gap: 3px; flex: 1; }
+.member-quick-actions > button b { font-size: 13px; }
+.member-quick-actions > button small { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.quick-action-icon { display: grid; flex: 0 0 auto; place-items: center; width: 36px; height: 36px; border-radius: 11px; }
+.quick-action-icon.green { background: #e4eedb; color: var(--green); }
+.quick-action-icon.blue { background: #e2eef0; color: #397583; }
+.quick-action-icon.amber { background: #f8ecd0; color: #a36c14; }
+@keyframes portal-pulse { 50% { opacity: .45; transform: scale(.85); } }
+
+@media (max-width: 720px) {
+  .topbar-status { display: none; }
+  .portal-status-strip { align-items: flex-start; flex-direction: column; gap: 5px; margin: -3px 0 14px; }
+  .portal-status-strip > span:last-child { font-size: 10px; }
+  .member-quick-actions { grid-template-columns: 1fr; }
+  .member-quick-actions > button { min-height: 58px; }
+}

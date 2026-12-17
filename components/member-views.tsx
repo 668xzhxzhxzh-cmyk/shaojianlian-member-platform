@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
 import {
   Activity,
   Apple,
@@ -36,7 +37,7 @@ import { Avatar, Card, ProgressBar, Ring, SectionTitle, StatCard, TrendChart } f
 const weeklyDays = ["一", "二", "三", "四", "五", "六", "日"];
 
 export function DashboardView({ goTo }: { goTo: (view: string) => void }) {
-  const { state, checkIn, notify } = usePortal();
+  const { state, addWater, checkIn, notify } = usePortal();
   const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
   const latest = state.bodyMetrics.at(-1);
   const onboarding = !latest;
@@ -70,10 +71,19 @@ export function DashboardView({ goTo }: { goTo: (view: string) => void }) {
 
       <div className="stats-grid four">
         <StatCard icon={Dumbbell} label="已安排课程" value={scheduledBookings.length} suffix="节" note={onboarding ? "等待教练排期" : "一对一私教排期"} onClick={() => goTo("training")} />
-        <StatCard icon={Flame} label="训练消耗" value="—" suffix="" note="统计功能后续版本提供" accent="amber" onClick={() => goTo("nutrition")} />
+        <StatCard icon={Flame} label="课程完成" value={doneBookings.length} suffix="节" note={`已完成 / ${scheduledBookings.length || 0} 节安排`} accent="amber" onClick={() => goTo("training")} />
         <StatCard icon={Target} label="连续打卡" value={state.streak} suffix="天" note="点击查看打卡记录" onClick={() => goTo("checkins")} />
-        <StatCard icon={HeartPulse} label="教练评估" value={latestFeedback ? latestFeedback.risk : "—"} suffix="" note={onboarding ? "完成建档后生成" : "最近身体反馈"} accent="slate" onClick={() => goTo("body")} />
+        <StatCard icon={HeartPulse} label="教练评估" value={latestFeedback ? latestFeedback.risk : "待评估"} suffix="" note={onboarding ? "完成建档后生成" : "最近身体反馈"} accent="slate" onClick={() => goTo("body")} />
       </div>
+
+      <Card className="member-quick-actions-card">
+        <SectionTitle title="今日执行" action={<span className="pill">三步完成今日计划</span>} />
+        <div className="member-quick-actions">
+          <button type="button" onClick={() => goTo("training")}><span className="quick-action-icon green"><Dumbbell size={19} /></span><span><b>开始训练</b><small>{state.trainingPlan?.days?.[0]?.title || "查看今日训练方案"}</small></span><ArrowRight size={17} /></button>
+          <button type="button" onClick={() => addWater(250)}><span className="quick-action-icon blue"><Droplets size={19} /></span><span><b>补充饮水</b><small>今日已记录 {state.waterMl} ml，点击 +250 ml</small></span><Plus size={17} /></button>
+          <button type="button" onClick={checkIn}><span className="quick-action-icon amber"><CalendarCheck size={19} /></span><span><b>完成打卡</b><small>{state.checkinDates.length ? `已连续 ${state.streak} 天` : "记录今天的训练状态"}</small></span><ArrowRight size={17} /></button>
+        </div>
+      </Card>
 
       <div className="dashboard-main-grid">
         <Card className="schedule-card span-2">
@@ -105,7 +115,7 @@ export function DashboardView({ goTo }: { goTo: (view: string) => void }) {
           </div>
           <div className="goal-tiles">
             <GoalRow icon={Dumbbell} label="已安排课程" value={onboarding ? "待排期" : `${doneBookings.length} / ${scheduledBookings.length} 节`} percent={onboarding ? 0 : bookingPercent} />
-            <GoalRow icon={Flame} label="训练消耗" value="—" percent={0} />
+            <GoalRow icon={Dumbbell} label="课程完成" value={`${doneBookings.length} / ${scheduledBookings.length || 0} 节`} percent={bookingPercent} />
             <GoalRow icon={CalendarCheck} label="连续打卡" value={`${state.streak} 天`} percent={Math.min(100, state.streak * 10)} />
             <GoalRow icon={Apple} label="今日饮食" value={calorieTarget > 0 ? `${mealCalories} / ${calorieTarget} kcal` : "未制定计划"} percent={nutritionPercent} />
           </div>
@@ -159,7 +169,7 @@ export function DashboardView({ goTo }: { goTo: (view: string) => void }) {
             <MetricRow label="体重" value={latest ? `${latest.weight} kg` : "待记录"} delta={latest ? "查看趋势" : "完成首次建档"} />
             <MetricRow label="体脂率" value={latest ? `${latest.bodyFat}%` : "待记录"} delta={latest ? "查看趋势" : "完成首次建档"} />
             <MetricRow label="肌肉量" value={latest ? `${latest.muscle} kg` : "待记录"} delta={latest ? "查看趋势" : "完成首次建档"} />
-            <MetricRow label="恢复评分" value={latest ? "82 分" : "待评估"} delta={latest ? "良好" : "等待教练评估"} />
+            <MetricRow label="恢复评分" value="待评估" delta="等待教练评估" />
           </div>
         </Card>
       </div>
@@ -232,7 +242,7 @@ export function TrainingView() {
       <div className="stats-grid four">
         <StatCard icon={Clock3} label="计划时长" value={totalMinutes || "—"} suffix={totalMinutes ? "分钟" : ""} note="按教练方案合计" />
         <StatCard icon={Dumbbell} label="训练动作" value={totalExercises || "—"} suffix={totalExercises ? "项" : ""} note="按教练方案合计" />
-        <StatCard icon={Flame} label="预计消耗" value="—" suffix="" note="统计功能后续版本提供" accent="amber" />
+        <StatCard icon={Flame} label="动作完成" value={completed.length} suffix={totalExercises ? ` / ${totalExercises}` : "项"} note="点击动作即可标记完成" accent="amber" />
         <StatCard icon={HeartPulse} label="教练评估" value={latestFeedback ? latestFeedback.risk : "—"} suffix="" note={latestFeedback ? latestFeedback.date : "等待反馈"} accent="slate" />
       </div>
       <div className="training-layout">
@@ -390,9 +400,9 @@ export function CheckinsView() {
       <PageIntro eyebrow="打卡记录" title={`${state.streak} 天，习惯正在生长`} text="记录训练、饮食、睡眠与心情，让教练看到真实的恢复状态。" />
       <div className="stats-grid four">
         <StatCard icon={CalendarCheck} label="连续打卡" value={state.streak} suffix="天" note="保持每日记录，持续累计" />
-        <StatCard icon={Trophy} label="历史最长" value="—" suffix="" note="后续版本提供" accent="amber" />
+        <StatCard icon={Trophy} label="当前连续" value={state.streak} suffix="天" note="基于真实打卡记录" accent="amber" />
         <StatCard icon={Activity} label="本月完成" value={monthCheckins} suffix={`/ ${today} 天`} note="本月打卡天数" />
-        <StatCard icon={MoonStar} label="平均睡眠" value="—" suffix="" note="睡眠记录后续版本提供" accent="slate" />
+        <StatCard icon={MoonStar} label="睡眠记录" value="待记录" suffix="" note="补充睡眠数据后显示趋势" accent="slate" />
       </div>
       <div className="content-grid-2">
         <Card>
@@ -525,7 +535,7 @@ export function BenefitsView() {
   return (
     <div className="view-stack">
       <Card className="membership-hero">
-        <div><span className="eyebrow light">{profile.plan || "会员计划"}</span><h1>每一次进步，都有专属团队陪你完成</h1><p>{profile.expiresAt ? `有效期至 ${profile.expiresAt} · 剩余 ${remainingDays} 天` : "有效期以教练设置为准"}</p><button className="button button-light" onClick={() => { window.location.href = "/terms"; }}>查看会员协议 <ArrowRight size={17} /></button></div>
+        <div><span className="eyebrow light">{profile.plan || "会员计划"}</span><h1>每一次进步，都有专属团队陪你完成</h1><p>{profile.expiresAt ? `有效期至 ${profile.expiresAt} · 剩余 ${remainingDays} 天` : "有效期以教练设置为准"}</p><Link className="button button-light" href="/terms">查看会员协议 <ArrowRight size={17} /></Link></div>
         <div className="membership-mark"><Medal size={54} /><strong>{profile.level || "会员"}</strong><span>{profile.name || "会员"}</span></div>
       </Card>
       <div className="benefit-grid">
