@@ -449,8 +449,9 @@ function LoginScreen({ requestedRole, onSuccess }: { requestedRole: Role; onSucc
   return (
     <main className={`login-page ${managementLogin ? "management-login-page login-page-single" : ""} ${adminLogin ? "admin-login-page" : coachLogin ? "coach-login-page" : "member-login-page"}`}>
       {!managementLogin ? <section className="login-brand-panel">
+        <div className="login-utility-row"><span>SHÃO COACH / 01</span><span>鄂州 · CHINA</span></div>
         <div className="brand login-brand"><span className="brand-mark"><Activity size={25} /></span><span><b>邵教练专属会员平台</b><small>{brandSubtitle}</small></span></div>
-        <div><span className="eyebrow light">{brandEyebrow}</span><h1>{brandTitle}</h1><p>{brandDescription}</p></div>
+        <div className="login-hero-copy"><span className="eyebrow light">{brandEyebrow}</span><h1>{brandTitle}</h1><p>{brandDescription}</p><div className="login-portrait-card"><span className="login-portrait-avatar" aria-hidden="true" /><span><b>邵教练</b><small>一对一体能与营养指导</small></span><strong>01</strong></div></div>
         <div className="login-trust">
           <span><ShieldCheck size={18} /> {adminLogin ? "角色与权限独立管理" : coachLogin ? "仅教练可调用管理工具" : "分角色数据访问"}</span>
           <span><LockKeyhole size={18} /> 密码安全加密存储</span>
@@ -459,10 +460,13 @@ function LoginScreen({ requestedRole, onSuccess }: { requestedRole: Role; onSucc
       </section> : null}
       <section className="login-form-panel">
         <form className="login-form" onSubmit={submit} key={mode}>
-          {!managementLogin ? <div className="login-mode-switch" role="tablist" aria-label="登录或注册">
-            <button type="button" role="tab" aria-selected={!registering} className={!registering ? "active" : ""} onClick={() => switchMode("login")}>登录</button>
-            <button type="button" role="tab" aria-selected={registering} className={registering ? "active" : ""} onClick={() => switchMode("register")}>注册</button>
-          </div> : <div className={`management-login-badge ${adminLogin ? "admin" : "coach"}`}>{adminLogin ? <ShieldCheck size={18} /> : <Dumbbell size={18} />} {adminLogin ? "管理端独立登录" : "教练端独立登录"}</div>}
+          <div className="login-form-topline">
+            {!managementLogin ? <div className="login-mode-switch" role="tablist" aria-label="登录或注册">
+              <button type="button" role="tab" aria-selected={!registering} className={!registering ? "active" : ""} onClick={() => switchMode("login")}>登录</button>
+              <button type="button" role="tab" aria-selected={registering} className={registering ? "active" : ""} onClick={() => switchMode("register")}>注册</button>
+            </div> : <div className={`management-login-badge ${adminLogin ? "admin" : "coach"}`}>{adminLogin ? <ShieldCheck size={18} /> : <Dumbbell size={18} />} {adminLogin ? "管理端独立登录" : "教练端独立登录"}</div>}
+            <span className="login-secure-state"><LockKeyhole size={13} /> 安全入口</span>
+          </div>
           <span className="eyebrow">{registering ? "会员注册" : managementLogin ? requestedRole === "admin" ? "管理后台" : "教练工作台" : "会员登录"}</span>
           <h2>{registering ? "创建会员账号" : managementLogin ? `登录${requestedRole === "admin" ? "管理后台" : "教练工作台"}` : "欢迎回来"}</h2>
           <p>{registering ? "使用中国内地手机号注册，完成后将自动登录。" : managementLogin ? "使用已授权的手机号和密码登录；系统将校验账号角色。" : "使用手机号与密码登录你的专属会员空间。"}</p>
