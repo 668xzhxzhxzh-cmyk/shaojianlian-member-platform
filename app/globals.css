@@ -1307,3 +1307,132 @@ button.table-row:hover { background: #faf9f4; }
 .temporary-password-box { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px dashed var(--line, #d8dcc8); border-radius: 12px; background: var(--surface, #fbfaf3); margin: 4px 0 16px; }
 .temporary-password-box code { flex: 1; font-size: 18px; font-weight: 700; letter-spacing: 1px; word-break: break-all; color: var(--text, #1f221b); }
 .modal-hint { font-size: 12px; color: var(--muted); }
+
+/* 全局可访问性与新一代工作台状态层 */
+.skip-link { position: fixed; left: 16px; top: 10px; z-index: 120; transform: translateY(-160%); padding: 10px 14px; border-radius: 999px; background: var(--green); color: #fff; box-shadow: 0 8px 24px rgba(32, 42, 26, .24); font-weight: 700; transition: transform .2s ease; }
+.skip-link:focus { transform: translateY(0); }
+.topbar-status { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #9ea59a; box-shadow: 0 0 0 3px rgba(158, 165, 154, .14); }
+.status-dot.online { background: #4f8a51; box-shadow: 0 0 0 3px rgba(79, 138, 81, .14); }
+.status-dot.syncing { background: var(--amber); box-shadow: 0 0 0 3px rgba(201, 151, 53, .15); animation: portal-pulse 1.2s ease-in-out infinite; }
+.portal-status-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -7px 0 18px; padding: 9px 13px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255, 255, 255, .64); color: var(--muted); font-size: 11px; }
+.portal-status-strip > span { display: inline-flex; align-items: center; gap: 7px; }
+.portal-status-strip > span:first-child { color: var(--ink); font-weight: 700; }
+.member-quick-actions-card { background: linear-gradient(135deg, #fffefa 0%, #f4f7ee 100%); }
+.member-quick-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.member-quick-actions > button { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 13px 14px; border: 1px solid rgba(63, 77, 49, .12); border-radius: 13px; background: rgba(255, 255, 255, .82); color: var(--ink); text-align: left; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.member-quick-actions > button:hover { transform: translateY(-2px); border-color: rgba(63, 77, 49, .28); box-shadow: 0 10px 22px rgba(63, 77, 49, .1); }
+.member-quick-actions > button > span:nth-child(2) { display: grid; min-width: 0; gap: 3px; flex: 1; }
+.member-quick-actions > button b { font-size: 13px; }
+.member-quick-actions > button small { overflow: hidden; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.quick-action-icon { display: grid; flex: 0 0 auto; place-items: center; width: 36px; height: 36px; border-radius: 11px; }
+.quick-action-icon.green { background: #e4eedb; color: var(--green); }
+.quick-action-icon.blue { background: #e2eef0; color: #397583; }
+.quick-action-icon.amber { background: #f8ecd0; color: #a36c14; }
+@keyframes portal-pulse { 50% { opacity: .45; transform: scale(.85); } }
+
+@media (max-width: 720px) {
+  .topbar-status { display: none; }
+  .portal-status-strip { align-items: flex-start; flex-direction: column; gap: 5px; margin: -3px 0 14px; }
+  .portal-status-strip > span:last-child { font-size: 10px; }
+  .member-quick-actions { grid-template-columns: 1fr; }
+  .member-quick-actions > button { min-height: 58px; }
+}
+
+/* Premium workspace finish */
+:root {
+  --shadow-premium: 0 18px 50px rgba(48, 53, 39, .075), 0 2px 8px rgba(48, 53, 39, .035);
+}
+
+body {
+  background:
+    radial-gradient(circle at 83% 3%, rgba(201, 164, 93, .10), transparent 24rem),
+    radial-gradient(circle at 8% 18%, rgba(96, 111, 76, .075), transparent 30rem),
+    linear-gradient(180deg, #fbfaf6 0%, #f6f7f0 52%, #fbfaf6 100%);
+}
+
+.topbar {
+  border-bottom-color: rgba(212, 214, 202, .82);
+  background: rgba(251, 250, 246, .82);
+  box-shadow: 0 8px 28px rgba(48, 53, 39, .035);
+}
+
+.brand-mark {
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.8), rgba(238, 241, 232, .72));
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,.45), 0 5px 14px rgba(63,77,49,.08);
+}
+
+.portal-main { position: relative; }
+.portal-main::before {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(185, 130, 57, .13);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  opacity: .7;
+}
+
+.welcome-row, .page-intro-row { position: relative; z-index: 1; }
+.welcome-row h1, .page-intro h1 { text-shadow: 0 1px 0 rgba(255,255,255,.8); }
+
+.card {
+  position: relative;
+  border-color: rgba(216, 218, 207, .9);
+  box-shadow: var(--shadow-premium);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover {
+  border-color: rgba(171, 181, 154, .9);
+  box-shadow: 0 22px 56px rgba(48, 53, 39, .10), 0 3px 10px rgba(48, 53, 39, .04);
+}
+.card > .section-title { position: relative; }
+.card > .section-title::after {
+  width: 34px;
+  height: 2px;
+  margin-left: auto;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--amber), transparent);
+  content: "";
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #51623c 0%, #354528 100%);
+  box-shadow: 0 10px 24px rgba(63, 77, 49, .21), inset 0 1px 0 rgba(255,255,255,.13);
+}
+.button-primary:hover {
+  background: linear-gradient(135deg, #5c6e45 0%, #3a4d2d 100%);
+  box-shadow: 0 13px 28px rgba(63, 77, 49, .27), inset 0 1px 0 rgba(255,255,255,.15);
+  transform: translateY(-1px);
+}
+
+.stat-card {
+  background: linear-gradient(145deg, rgba(255,255,255,.75), rgba(246,247,240,.8));
+}
+.stat-card .stat-icon {
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), 0 7px 16px rgba(63,77,49,.08);
+}
+
+.portal-status-strip {
+  border-color: rgba(194, 201, 181, .78);
+  background: linear-gradient(100deg, rgba(249, 251, 245, .88), rgba(255, 251, 241, .76));
+  box-shadow: 0 8px 22px rgba(63, 77, 49, .045);
+}
+
+.topbar-status, .icon-button {
+  background: rgba(255,255,255,.58);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .button-primary { transition: none; }
+  .card:hover, .button-primary:hover { transform: none; }
+}
+
+@media (max-width: 720px) {
+  .portal-main::before { top: 8px; right: 0; width: 120px; height: 120px; opacity: .45; }
+  .card:hover { transform: none; }
+}

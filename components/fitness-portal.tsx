@@ -24,6 +24,7 @@ import {
   Sparkles,
   Trophy,
   LogOut,
+  RefreshCcw,
   UserRound,
   UsersRound,
   X,
@@ -103,6 +104,7 @@ function PortalShell({ initialView }: { initialView: PortalView }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [selectedCoachMember, setSelectedCoachMember] = useState("member-li");
   const [authStatus, setAuthStatus] = useState<"checking" | "authenticated" | "unauthorized">("checking");
+  const [lastSyncedAt, setLastSyncedAt] = useState<Date | null>(null);
 
   const navigation = role === "member" ? memberNav : role === "coach" ? coachNav : adminNav;
   const management = role !== "member";
@@ -162,7 +164,7 @@ function PortalShell({ initialView }: { initialView: PortalView }) {
             if (!currentAdminItem) window.history.replaceState({}, "", "/admin");
           }
           setAuthStatus("authenticated");
-          void refresh();
+          void refresh().then(() => setLastSyncedAt(new Date()));
         } else {
           setAuthStatus("unauthorized");
         }
@@ -202,7 +204,7 @@ function PortalShell({ initialView }: { initialView: PortalView }) {
       setRole(userRole);
       setAuthorizedRole(userRole);
       setAuthStatus("authenticated");
-      void refresh();
+      void refresh().then(() => setLastSyncedAt(new Date()));
       if (userRole === "member") { setView("dashboard"); setActiveNavLabel("首页"); window.history.replaceState({}, "", "/"); }
       if (userRole === "coach") { setView("coach"); setActiveNavLabel("工作台"); window.history.replaceState({}, "", "/coach"); }
       if (userRole === "admin") { setView("admin"); setActiveNavLabel("系统总览"); window.history.replaceState({}, "", "/admin"); }
@@ -258,7 +260,13 @@ function PortalShell({ initialView }: { initialView: PortalView }) {
 
   function selectCoachMember(memberId: string) {
     setSelectedCoachMember(memberId);
-    void refresh(memberId);
+    void refresh(memberId).then(() => setLastSyncedAt(new Date()));
+  }
+
+  async function refreshPortal() {
+    await refresh(role === "coach" ? selectedCoachMember : undefined);
+    setLastSyncedAt(new Date());
+    notify("数据已同步", "info");
   }
 
   const viewContent = (() => {
@@ -310,6 +318,8 @@ function PortalShell({ initialView }: { initialView: PortalView }) {
           </nav>
         ) : null}
         <div className="topbar-actions">
+          <div className="topbar-status" aria-live="polite"><span className={`status-dot ${loading ? "syncing" : "online"}`} />{loading ? "同步中" : "服务正常"}</div>
+          <button className="icon-button" type="button" onClick={() => void refreshPortal()} aria-label="刷新平台数据" title={lastSyncedAt ? `上次同步 ${lastSyncedAt.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}` : "刷新平台数据"}><RefreshCcw size={19} /></button>
           <div className="notification-menu">
             <button className={`icon-button notification-button ${notificationOpen ? "active" : ""}`} onClick={() => { setNotificationOpen((open) => !open); setProfileOpen(false); }} aria-label={`通知，${unreadNotificationCount} 条未读`} aria-expanded={notificationOpen}><Bell size={20} />{unreadNotificationCount ? <i>{unreadNotificationCount}</i> : null}</button>
             {notificationOpen ? <div className="notification-popover">
@@ -343,7 +353,12 @@ function PortalShell({ initialView }: { initialView: PortalView }) {
         </aside>
       ) : null}
 
-      <main className="portal-main">
+      <main id="main-content" className="portal-main">
+        <div className="portal-status-strip" aria-label="平台状态">
+          <span><span className={`status-dot ${loading ? "syncing" : "online"}`} />{loading ? "正在同步会员数据" : "数据已就绪"}</span>
+          <span>{management ? (role === "admin" ? "管理员权限" : "教练工作台") : "会员专属空间"}</span>
+          <span>{lastSyncedAt ? `最近同步 ${lastSyncedAt.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}` : "首次进入后自动同步"}</span>
+        </div>
         {loading ? <div className="sync-indicator"><span /> 正在同步会员数据</div> : null}
         {viewContent}
         <footer className="site-footer"><span>© 2026 邵教练专属会员平台 · 鄂州</span><span>训练与营养建议不替代医疗诊断 · <a href="/privacy">隐私政策</a> · <a href="/terms">用户协议</a></span></footer>
