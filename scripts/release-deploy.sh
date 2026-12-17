@@ -290,6 +290,9 @@ systemctl restart shao-web.service
 wait_for_runtime http://127.0.0.1:3000 http://127.0.0.1:8788
 bash "$release_dir/scripts/release-health-check.sh" \
   --public-base http://127.0.0.1 --check-services --check-hermes
+# Keep the public edge cheap after the new version is serving. The script backs up
+# and validates Nginx itself, restoring its previous config on any failure.
+bash "$release_dir/scripts/configure-nginx-performance.sh" /etc/nginx/sites-enabled/shao-coach
 
 switched=0
 

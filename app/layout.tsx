@@ -17,13 +17,11 @@ export const metadata: Metadata = {
     description: "鄂州一对一私人教练服务，让每一次进步都有记录。",
     locale: "zh_CN",
     type: "website",
-    images: [{ url: "/og.png", width: 1728, height: 905, alt: "邵教练一对一私教会员平台" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "邵教练专属会员平台",
     description: "鄂州一对一私人教练服务，让每一次进步都有记录。",
-    images: ["/og.png"],
   },
   icons: {
     icon: "/favicon.svg",

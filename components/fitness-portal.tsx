@@ -1,6 +1,7 @@
 "use client";
 
 import { type ComponentType, type FormEvent, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   Activity,
@@ -32,19 +33,23 @@ import {
 import type { PortalView, Role } from "@/lib/portal-data";
 import { formatShanghaiDate } from "@/lib/portal-data";
 import { portalFetch } from "@/lib/portal-auth";
-import { AssistantView } from "./assistant-view";
-import { CoachWorkspace, type CoachSection } from "./coach-workspace";
-import {
-  BenefitsView,
-  BodyView,
-  CheckinsView,
-  DashboardView,
-  NutritionView,
-  TrainingView,
-} from "./member-views";
-import { AdminView } from "./management-views";
+import type { CoachSection } from "./coach-workspace";
 import { PortalProvider, usePortal } from "./portal-context";
 import { Avatar } from "./ui";
+
+const ViewLoading = ({ label = "加载工作台…" }: { label?: string }) => (
+  <div className="view-loading" role="status" aria-live="polite"><span className="view-loading-mark"><Activity size={17} /></span><span>{label}</span></div>
+);
+
+const AssistantView = dynamic(() => import("./assistant-view").then((module) => module.AssistantView), { loading: () => <ViewLoading label="加载 Hermes 工作台…" /> });
+const CoachWorkspace = dynamic(() => import("./coach-workspace").then((module) => module.CoachWorkspace), { loading: () => <ViewLoading label="加载教练工作台…" /> });
+const AdminView = dynamic(() => import("./management-views").then((module) => module.AdminView), { loading: () => <ViewLoading label="加载管理端…" /> });
+const DashboardView = dynamic(() => import("./member-views").then((module) => module.DashboardView), { loading: () => <ViewLoading /> });
+const TrainingView = dynamic(() => import("./member-views").then((module) => module.TrainingView), { loading: () => <ViewLoading /> });
+const NutritionView = dynamic(() => import("./member-views").then((module) => module.NutritionView), { loading: () => <ViewLoading /> });
+const CheckinsView = dynamic(() => import("./member-views").then((module) => module.CheckinsView), { loading: () => <ViewLoading /> });
+const BodyView = dynamic(() => import("./member-views").then((module) => module.BodyView), { loading: () => <ViewLoading /> });
+const BenefitsView = dynamic(() => import("./member-views").then((module) => module.BenefitsView), { loading: () => <ViewLoading /> });
 
 const memberNav = [
   { view: "dashboard", label: "首页", icon: Home, href: "/" },
