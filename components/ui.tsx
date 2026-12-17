@@ -1,7 +1,6 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import Image from "next/image";
 import { useState } from "react";
 
 export function Card({
@@ -121,16 +120,13 @@ export function Ring({
 export function Avatar({
   name,
   size = "md",
-  image,
 }: {
   name: string;
   size?: "sm" | "md" | "lg";
-  image?: string;
 }) {
-  const resolvedImage = image ?? (name === "邵教练" ? "/coach-portrait.jpg" : undefined);
   return (
     <span className={`avatar avatar-${size}`} aria-label={name}>
-      {resolvedImage ? <Image src={resolvedImage} alt="" fill unoptimized sizes={size === "lg" ? "102px" : size === "sm" ? "30px" : "40px"} /> : name.slice(0, 1)}
+      {name.slice(0, 1)}
     </span>
   );
 }

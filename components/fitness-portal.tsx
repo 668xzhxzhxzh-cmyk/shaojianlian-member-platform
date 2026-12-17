@@ -451,7 +451,7 @@ function LoginScreen({ requestedRole, onSuccess }: { requestedRole: Role; onSucc
       {!managementLogin ? <section className="login-brand-panel">
         <div className="login-utility-row"><span>SHÃO COACH / 01</span><span>鄂州 · CHINA</span></div>
         <div className="brand login-brand"><span className="brand-mark"><Activity size={25} /></span><span><b>邵教练专属会员平台</b><small>{brandSubtitle}</small></span></div>
-        <div className="login-hero-copy"><span className="eyebrow light">{brandEyebrow}</span><h1>{brandTitle}</h1><p>{brandDescription}</p><div className="login-portrait-card"><span className="login-portrait-avatar" aria-hidden="true" /><span><b>邵教练</b><small>一对一体能与营养指导</small></span><strong>01</strong></div></div>
+        <div className="login-hero-copy"><span className="eyebrow light">{brandEyebrow}</span><h1>{brandTitle}</h1><p>{brandDescription}</p><div className="login-signal-card"><span className="login-signal-mark" aria-hidden="true"><Activity size={21} /></span><span><b>训练协议 / 01</b><small>一对一体能与营养指导</small></span><strong>SYNC</strong></div></div>
         <div className="login-trust">
           <span><ShieldCheck size={18} /> {adminLogin ? "角色与权限独立管理" : coachLogin ? "仅教练可调用管理工具" : "分角色数据访问"}</span>
           <span><LockKeyhole size={18} /> 密码安全加密存储</span>
